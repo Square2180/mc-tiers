@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MC Tiers - Clasificación de Jugadores</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #00ff88;
+        }
+
+        .player-list {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .player {
+            background: #222;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-left: 5px solid #00ff88;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tier {
+            font-weight: bold;
+            color: #00ccff;
+        }
+
+        .edit-section {
+            display: none;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+        }
+
+        input {
+            width: 200px;
+        }
+
+        button {
+            background: #00ff88;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: #ff4444;
+            color: white;
+        }
+
+        .edit-controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>MC Tiers - Clasificación de Jugadores</h1>
+
+    <div class="player-list" id="playerList">
+        <!-- Jugadores se agregan aquí -->
+    </div>
+
+    <div class="edit-controls">
+        <button onclick="promptPassword()">Editar lista</button>
+    </div>
+
+    <div class="edit-section" id="editSection">
+        <input type="text" id="playerName" placeholder="Nombre del jugador">
+        <input type="text" id="playerTier" placeholder="Tier (S, A, B...)">
+        <button onclick="addPlayer()">Agregar jugador</button>
+    </div>
+
+    <script>
+        const password = "260608";
+        let editingEnabled = false;
+
+        function promptPassword() {
+            const input = prompt("Introduce la contraseña para editar:");
+            if (input === password) {
+                document.getElementById('editSection').style.display = 'block';
+                editingEnabled = true;
+            } else {
+                alert("Contraseña incorrecta.");
+            }
+        }
+
+        function addPlayer() {
+            const name = document.getElementById('playerName').value.trim();
+            const tier = document.getElementById('playerTier').value.trim().toUpperCase();
+
+            if (!name || !tier) {
+                alert("Por favor, completa ambos campos.");
+                return;
+            }
+
+            const playerDiv = document.createElement('div');
+            playerDiv.className = 'player';
+
+            playerDiv.innerHTML = `
+                <span>${name} - <span class="tier">${tier}</span></span>
+                ${editingEnabled ? '<button class="delete-btn" onclick="this.parentElement.remove()">Eliminar</button>' : ''}
+            `;
+
+            document.getElementById('playerList').appendChild(playerDiv);
+
+            // Limpiar campos
+            document.getElementById('playerName').value = '';
+            document.getElementById('playerTier').value = '';
+        }
+    </script>
+
+</body>
+</html>
